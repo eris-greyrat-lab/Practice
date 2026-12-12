@@ -1,0 +1,321 @@
+[gd_scene format=3 uid="uid://dfq2iqhuccltx"]
+
+[ext_resource type="Script" uid="uid://4vxvmd16aeo1" path="res://scenes/game.gd" id="1_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://buvyjq4ivv1bj" path="res://graphics/map.png" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://dghd7rii024ea" path="res://scenes/player.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://6rt6j4h172du" path="res://scenes/Tree.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://c74s4fvhlodb5" path="res://scenes/Box.tscn" id="5_iywne"]
+[ext_resource type="Texture2D" uid="uid://b1dm5w0sroeh8" path="res://graphics/objects/bench.png" id="6_p57ef"]
+[ext_resource type="Texture2D" uid="uid://ty4v5cii2i6o" path="res://graphics/objects/barrier.png" id="7_dinhu"]
+[ext_resource type="Texture2D" uid="uid://dgosrhfhghknu" path="res://graphics/objects/house3.png" id="7_rysoc"]
+[ext_resource type="Texture2D" uid="uid://ddykyi8louk66" path="res://graphics/objects/bin.png" id="8_kvuet"]
+[ext_resource type="Texture2D" uid="uid://dvb3frsq17vif" path="res://graphics/objects/box1.png" id="9_trtic"]
+[ext_resource type="Texture2D" uid="uid://bqehniwi5sbyk" path="res://graphics/objects/box2.png" id="10_ir15t"]
+[ext_resource type="Texture2D" uid="uid://whfhqatohpyq" path="res://graphics/objects/box3.png" id="11_ca42v"]
+[ext_resource type="Texture2D" uid="uid://ehcye3p87rtv" path="res://graphics/objects/green car.png" id="12_rysoc"]
+[ext_resource type="Texture2D" uid="uid://baptvw41oqfvn" path="res://graphics/objects/house1.png" id="14_ssvqc"]
+[ext_resource type="Texture2D" uid="uid://dkg6x4e70b1q" path="res://graphics/objects/house2.png" id="15_264po"]
+[ext_resource type="Texture2D" uid="uid://impc4coto1r4" path="res://graphics/objects/sign.png" id="16_1kice"]
+[ext_resource type="Texture2D" uid="uid://dr42khijo5t1o" path="res://graphics/objects/tree2.png" id="17_5newe"]
+[ext_resource type="FontFile" uid="uid://bu0o5tg6kpc5g" path="res://fonts/Better VCR 9.0.1.ttf" id="18_ssvqc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
+size = Vector2(4, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
+size = Vector2(393, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5sy4"]
+size = Vector2(6, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ssvqc"]
+size = Vector2(10, 14)
+
+[node name="Game" type="Node2D" unique_id=2046373368]
+script = ExtResource("1_lbhrr")
+
+[node name="BG" type="Sprite2D" parent="." unique_id=1012959984]
+position = Vector2(192, 320)
+texture = ExtResource("1_yqjtg")
+metadata/_edit_lock_ = true
+
+[node name="Borders" type="Node2D" parent="." unique_id=771236311]
+
+[node name="FinshArea2D" type="Area2D" parent="Borders" unique_id=1327604806]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Borders/FinshArea2D" unique_id=1526620684]
+position = Vector2(201, 86)
+polygon = PackedVector2Array(-196, -79, 174, -79, 177, 97, -195, 98)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Borders" unique_id=266738361]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D" unique_id=175767931]
+position = Vector2(-2, 320)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Borders" unique_id=1041183576]
+position = Vector2(388, 0)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D2" unique_id=1385765423]
+position = Vector2(-2, 320)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Borders" unique_id=112734236]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D3" unique_id=305249142]
+position = Vector2(191.5, -10)
+shape = SubResource("RectangleShape2D_lbhrr")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Borders" unique_id=805031740]
+position = Vector2(1, 660)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/StaticBody2D4" unique_id=280171472]
+position = Vector2(191.5, -10)
+shape = SubResource("RectangleShape2D_lbhrr")
+
+[node name="Timer" type="Node" parent="." unique_id=548151060]
+
+[node name="CarTimer" type="Timer" parent="Timer" unique_id=1546748224]
+autostart = true
+
+[node name="Score Timer" type="Timer" parent="Timer" unique_id=2119622839]
+autostart = true
+
+[node name="Objects" type="Node2D" parent="." unique_id=162406694]
+y_sort_enabled = true
+
+[node name="Player" parent="Objects" unique_id=540455044 instance=ExtResource("2_lnu2h")]
+position = Vector2(217, 358)
+
+[node name="Tree" parent="Objects" unique_id=807744395 instance=ExtResource("3_lnu2h")]
+position = Vector2(170, 556)
+
+[node name="Tree13" parent="Objects" unique_id=1427307088 instance=ExtResource("3_lnu2h")]
+position = Vector2(154, 556)
+
+[node name="Tree14" parent="Objects" unique_id=1455040135 instance=ExtResource("3_lnu2h")]
+position = Vector2(163, 570)
+
+[node name="Tree15" parent="Objects" unique_id=719725023 instance=ExtResource("3_lnu2h")]
+position = Vector2(140, 593)
+
+[node name="Tree16" parent="Objects" unique_id=899055098 instance=ExtResource("3_lnu2h")]
+position = Vector2(156, 595)
+
+[node name="Tree17" parent="Objects" unique_id=1799794912 instance=ExtResource("3_lnu2h")]
+position = Vector2(147, 611)
+
+[node name="Tree2" parent="Objects" unique_id=164680477 instance=ExtResource("3_lnu2h")]
+position = Vector2(335, 539)
+
+[node name="Tree4" parent="Objects" unique_id=1671785628 instance=ExtResource("3_lnu2h")]
+position = Vector2(301, 538)
+
+[node name="Tree5" parent="Objects" unique_id=750731861 instance=ExtResource("3_lnu2h")]
+position = Vector2(252, 336)
+
+[node name="Tree6" parent="Objects" unique_id=1267582983 instance=ExtResource("3_lnu2h")]
+position = Vector2(125, 158)
+
+[node name="Tree11" parent="Objects" unique_id=2143702030 instance=ExtResource("3_lnu2h")]
+position = Vector2(296, 159)
+
+[node name="Tree12" parent="Objects" unique_id=110031828 instance=ExtResource("3_lnu2h")]
+position = Vector2(58, 236)
+
+[node name="Tree7" parent="Objects" unique_id=41441563 instance=ExtResource("3_lnu2h")]
+position = Vector2(167, 236)
+
+[node name="Tree8" parent="Objects" unique_id=1648230301 instance=ExtResource("3_lnu2h")]
+position = Vector2(297, 238)
+
+[node name="Tree9" parent="Objects" unique_id=556381555 instance=ExtResource("3_lnu2h")]
+position = Vector2(329, 237)
+
+[node name="Tree10" parent="Objects" unique_id=1198235078 instance=ExtResource("3_lnu2h")]
+position = Vector2(53, 529)
+
+[node name="Tree21" parent="Objects" unique_id=1240799635 instance=ExtResource("3_lnu2h")]
+position = Vector2(54, 567)
+
+[node name="Tree3" parent="Objects" unique_id=1350003110 instance=ExtResource("3_lnu2h")]
+position = Vector2(326, 336)
+
+[node name="Box" parent="Objects" unique_id=2137666594 instance=ExtResource("5_iywne")]
+position = Vector2(221, 540)
+
+[node name="Bench" type="StaticBody2D" parent="Objects" unique_id=622526433]
+position = Vector2(189, 557)
+
+[node name="Sprite2D" type="Sprite2D" parent="Objects/Bench" unique_id=1069181297]
+texture = ExtResource("6_p57ef")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Bench" unique_id=924057998]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_u5sy4")
+
+[node name="Stuff" type="Node2D" parent="Objects" unique_id=1842038123]
+y_sort_enabled = true
+
+[node name="House3" type="Sprite2D" parent="Objects/Stuff" unique_id=519411686]
+y_sort_enabled = true
+position = Vector2(32, 356)
+scale = Vector2(0.9166667, 0.8437499)
+texture = ExtResource("7_rysoc")
+
+[node name="Barrier" type="Sprite2D" parent="Objects/Stuff" unique_id=796613325]
+y_sort_enabled = true
+position = Vector2(176, 346)
+texture = ExtResource("7_dinhu")
+
+[node name="Bin" type="Sprite2D" parent="Objects/Stuff" unique_id=823976091]
+y_sort_enabled = true
+position = Vector2(158, 347)
+texture = ExtResource("8_kvuet")
+
+[node name="Box1" type="Sprite2D" parent="Objects/Stuff" unique_id=2067373023]
+y_sort_enabled = true
+position = Vector2(141, 349)
+texture = ExtResource("9_trtic")
+
+[node name="Box2" type="Sprite2D" parent="Objects/Stuff" unique_id=137373730]
+y_sort_enabled = true
+position = Vector2(113, 349)
+texture = ExtResource("10_ir15t")
+
+[node name="Box3" type="Sprite2D" parent="Objects/Stuff" unique_id=1711581748]
+y_sort_enabled = true
+position = Vector2(127, 349)
+texture = ExtResource("11_ca42v")
+
+[node name="GreenCar" type="Sprite2D" parent="Objects/Stuff" unique_id=1523571204]
+y_sort_enabled = true
+position = Vector2(117, 375)
+texture = ExtResource("12_rysoc")
+
+[node name="House1" type="Sprite2D" parent="Objects/Stuff" unique_id=728543514]
+y_sort_enabled = true
+position = Vector2(337, 599)
+texture = ExtResource("14_ssvqc")
+
+[node name="House2" type="Sprite2D" parent="Objects/Stuff" unique_id=1527433587]
+y_sort_enabled = true
+position = Vector2(189.99998, 51.999996)
+scale = Vector2(0.75, 0.6964286)
+texture = ExtResource("15_264po")
+
+[node name="Sign" type="Sprite2D" parent="Objects/Stuff" unique_id=2037326611]
+y_sort_enabled = true
+position = Vector2(323, 161)
+texture = ExtResource("16_1kice")
+
+[node name="Sign2" type="Sprite2D" parent="Objects/Stuff" unique_id=1763684644]
+y_sort_enabled = true
+position = Vector2(323, 161)
+texture = ExtResource("16_1kice")
+
+[node name="Tree19" type="Sprite2D" parent="Objects/Stuff" unique_id=513278050]
+y_sort_enabled = true
+position = Vector2(35, 540)
+texture = ExtResource("17_5newe")
+
+[node name="Tree20" type="Sprite2D" parent="Objects/Stuff" unique_id=1492669767]
+y_sort_enabled = true
+position = Vector2(35, 540)
+texture = ExtResource("17_5newe")
+
+[node name="Tree21" type="Sprite2D" parent="Objects/Stuff" unique_id=619922267]
+y_sort_enabled = true
+position = Vector2(18, 540.1)
+texture = ExtResource("17_5newe")
+
+[node name="Tree22" type="Sprite2D" parent="Objects/Stuff" unique_id=1304983333]
+y_sort_enabled = true
+position = Vector2(26, 559.1)
+texture = ExtResource("17_5newe")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Objects/Stuff" unique_id=1433188355]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Stuff/StaticBody2D" unique_id=1114532796]
+position = Vector2(117, 375)
+shape = SubResource("RectangleShape2D_ssvqc")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Objects/Stuff/StaticBody2D" unique_id=344427310]
+polygon = PackedVector2Array(108, 345, 108, 353, 146, 353, 146, 345)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Objects/Stuff/StaticBody2D" unique_id=646814301]
+polygon = PackedVector2Array(155, 343, 155, 351, 161, 351, 161, 343)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Objects/Stuff/StaticBody2D" unique_id=1630157037]
+polygon = PackedVector2Array(169, 343, 169, 347, 183, 347, 183, 343)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Objects/Stuff/StaticBody2D" unique_id=754952597]
+polygon = PackedVector2Array(32, 530, 38, 530, 38, 547, 32, 547)
+
+[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="Objects/Stuff/StaticBody2D" unique_id=386940806]
+position = Vector2(-17, 0.099975586)
+polygon = PackedVector2Array(32, 530, 38, 530, 38, 547, 32, 547)
+
+[node name="CollisionPolygon2D9" type="CollisionPolygon2D" parent="Objects/Stuff/StaticBody2D" unique_id=1937947342]
+position = Vector2(-9, 19.099976)
+polygon = PackedVector2Array(32, 530, 38, 530, 38, 547, 32, 547)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Objects/Stuff/StaticBody2D" unique_id=1444374210]
+polygon = PackedVector2Array(13, 334, 13, 379, 51, 379, 51, 334)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Objects/Stuff/StaticBody2D" unique_id=1007000182]
+polygon = PackedVector2Array(293, 565, 293, 633, 381, 634, 381, 565)
+
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Objects/Stuff/StaticBody2D" unique_id=1645677958]
+polygon = PackedVector2Array(322, 147, 322, 175, 324, 175, 324, 147)
+
+[node name="CollisionPolygon2D10" type="CollisionPolygon2D" parent="Objects/Stuff/StaticBody2D" unique_id=1677329022]
+polygon = PackedVector2Array(163, 17, 163, 87, 216, 87, 216, 16)
+
+[node name="CarStartPositions" type="Node2D" parent="." unique_id=1413913991]
+metadata/_edit_lock_ = true
+
+[node name="Marker2D" type="Marker2D" parent="CarStartPositions" unique_id=2004595177]
+position = Vector2(381, 322)
+
+[node name="Marker2D2" type="Marker2D" parent="CarStartPositions" unique_id=634851935]
+position = Vector2(-3, 294)
+
+[node name="Marker2D3" type="Marker2D" parent="CarStartPositions" unique_id=213268651]
+position = Vector2(382, 269)
+
+[node name="Marker2D4" type="Marker2D" parent="CarStartPositions" unique_id=1785780574]
+position = Vector2(-5, 412)
+
+[node name="Marker2D5" type="Marker2D" parent="CarStartPositions" unique_id=636051435]
+position = Vector2(379, 436)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=676196960]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1341483852]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -39.0
+offset_top = 20.0
+offset_right = 39.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("18_ssvqc")
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Borders/FinshArea2D" to="." method="_on_finsh_area_2d_body_entered"]
+[connection signal="timeout" from="Timer/CarTimer" to="." method="_on_car_timer_timeout"]
+[connection signal="timeout" from="Timer/Score Timer" to="." method="_on_score_timer_timeout"]

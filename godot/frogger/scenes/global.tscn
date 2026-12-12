@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://caicbspxj8mt1"]
+
+[ext_resource type="Script" uid="uid://diwhiv50jxrf6" path="res://scenes/global.gd" id="1_nmxvb"]
+[ext_resource type="AudioStream" uid="uid://chf7eqytb1763" path="res://audio/happy.mp3" id="2_opebo"]
+
+[node name="Global" type="Node" unique_id=654489025]
+script = ExtResource("1_nmxvb")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1012053498]
+stream = ExtResource("2_opebo")
+volume_db = -10.0
+autoplay = true
+parameters/looping = true
