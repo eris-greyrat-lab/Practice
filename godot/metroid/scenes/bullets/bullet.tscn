@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bdodpde31wy6g"]
+
+[ext_resource type="Texture2D" uid="uid://b8y1x0rxbnh6o" path="res://graphics/fire/default.png" id="1_2flq5"]
+[ext_resource type="Script" uid="uid://bl66j4pysadni" path="res://scenes/bullets/bullet.gd" id="1_5f1na"]
+[ext_resource type="AudioStream" uid="uid://qtl2m3x17j8o" path="res://audio/laser.wav" id="3_lj7gv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_etbta"]
+size = Vector2(6, 2)
+
+[node name="Bullet" type="Area2D" unique_id=1702270870]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_5f1na")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=41291694]
+texture = ExtResource("1_2flq5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=649712066]
+shape = SubResource("RectangleShape2D_etbta")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2094376236]
+stream = ExtResource("3_lj7gv")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

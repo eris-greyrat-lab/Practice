@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://buootbivwwlpx"]
+
+[ext_resource type="Texture2D" uid="uid://bp5bnw5coa031" path="res://graphics/characters/drone.png" id="1_gs6nb"]
+[ext_resource type="Script" uid="uid://bbluheygs1jkv" path="res://scenes/entities/drone.gd" id="1_n87ok"]
+[ext_resource type="Shader" uid="uid://dh72iwynildyf" path="res://scenes/shader/drone.tres" id="2_6vf5s"]
+[ext_resource type="Texture2D" uid="uid://c2oxa75lqyfhq" path="res://graphics/fire/explosion.png" id="3_xcp44"]
+[ext_resource type="Texture2D" uid="uid://7dimn2wxsg2w" path="res://graphics/lights/main.png" id="4_0tq5o"]
+[ext_resource type="AudioStream" uid="uid://pbhpnj787jh5" path="res://audio/explosion.wav" id="6_in55t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0tq5o"]
+shader = ExtResource("2_6vf5s")
+shader_parameter/ColorParameter = Color(1, 1, 1, 1)
+shader_parameter/FloatParameter = 0.5
+shader_parameter/Color = Color(1, 1, 1, 1)
+shader_parameter/Progress = 0.5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n87ok"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcp44"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tq5o"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vf5s"]
+atlas = ExtResource("1_gs6nb")
+region = Rect2(96, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_in55t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n87ok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcp44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tq5o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vf5s")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ie0h"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_urvlt"]
+radius = 60.00833
+
+[sub_resource type="Animation" id="Animation_0tq5o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../PointLight2D:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.92]
+}
+
+[sub_resource type="Animation" id="Animation_6vf5s"]
+resource_name = "explode"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.26666668),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"chain_reaction"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_in55t"]
+resource_name = "ReadLight"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../PointLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.3, 5.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_in55t"]
+_data = {
+&"RESET": SubResource("Animation_0tq5o"),
+&"explode": SubResource("Animation_6vf5s"),
+&"read light": SubResource("Animation_in55t")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lvif6"]
+radius = 13.038404
+
+[node name="Drone" type="CharacterBody2D" unique_id=1612906986 groups=["Drones"]]
+collision_layer = 4
+collision_mask = 11
+script = ExtResource("1_n87ok")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=366757534]
+material = SubResource("ShaderMaterial_0tq5o")
+sprite_frames = SubResource("SpriteFrames_in55t")
+autoplay = "default"
+frame_progress = 0.89344925
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1650870940]
+visible = false
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_1ie0h")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=239210938]
+visible = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=902294085]
+shape = SubResource("CircleShape2D_urvlt")
+
+[node name="ExplosionSprite" type="Sprite2D" parent="." unique_id=276236190]
+visible = false
+texture = ExtResource("3_xcp44")
+hframes = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=877949639]
+root_node = NodePath("../ExplosionSprite")
+libraries/ = SubResource("AnimationLibrary_in55t")
+
+[node name="CollisionArea" type="Area2D" parent="." unique_id=1458392609]
+visible = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionArea" unique_id=1794953380]
+shape = SubResource("CircleShape2D_lvif6")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1202904643]
+position = Vector2(-2, 2)
+color = Color(0.8666667, 0, 0, 0.98039216)
+energy = 0.92
+texture = ExtResource("4_0tq5o")
+texture_scale = 0.1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2120267198]
+stream = ExtResource("6_in55t")
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
+[connection signal="body_entered" from="CollisionArea" to="." method="_on_collision_area_body_entered"]
